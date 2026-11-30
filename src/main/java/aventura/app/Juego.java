@@ -12,14 +12,14 @@ public class Juego {
     // --- NÚCLEO: Definición de Datos (FASE 1) ---
     // Esta parte os la damos HECHA. Es el "contrato" del núcleo.
 
-    private static String descripcionJuego = "No sabes qué ha pasado. Justo cuando terminabas las clases te quedaste el último como siempre recogiendo tus cosas. " +
-            "Pero algo pasó. Lo último que recuerdas es que sentiste mucho frío y todo se volvió oscuro. Ahora estás en tu clase, pero es de noche y el instituto está cerrado." +
-            "¿Nadie te ha visto? ¿Por qué las limpiadoras no te han despertado?";
+    private static String descripcionJuego = "Tras un agotador día de exámenes, te notifican la empresa a la que irás de prácticas. Es una empresa frigorífica.   " +
+            "Sin mucho ahínco, te animas a visitarla para ver que se cuece. Al entrar notas un aire gélido recorriendo tu cuerpo. " +
+            "Cuando te quieres dar cuenta la puerta estaba cerrada, sin hacer un atisbo de ruido. No sabes como ha podido pasar, ni si ha sido obra de alguien. Solo sabes que tienes que salir antes de morir congelado. ";
 
     // El mapa de habitaciones.
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
     private static String[] habitaciones = {
-            "Estás en tu aula, el aula 103. Hay una puerta a la DERECHA.",  // Posición 0
+            "Estás en la sala del pescado, rodeado de besugos. Hay una puerta a la DERECHA, ARRIBA y ABAJO.",  // Posición 0
             "Estás en el pasillo principal. Hay puertas a la DERECHA y a la IZQUIDA.", // Posición 1
             "Estás en el aula 105. Hay una puerta a la IZQUIERDA y has visto una 'llave' en una mesa.", // Posición 2
             // Borra las habitaciones y escribe las tuyas
