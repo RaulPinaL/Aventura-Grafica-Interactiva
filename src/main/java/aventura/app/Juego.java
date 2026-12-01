@@ -18,12 +18,10 @@ public class Juego {
 
     // El mapa de habitaciones.
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
-    private static String[] habitaciones = {
-            "Estás en la sala del pescado, rodeado de besugos. Hay una puerta a la DERECHA, ARRIBA y ABAJO.",  // Posición 0
-            "Estás en el pasillo principal. Hay puertas a la DERECHA y a la IZQUIDA.", // Posición 1
-            "Estás en el aula 105. Hay una puerta a la IZQUIERDA y has visto una 'llave' en una mesa.", // Posición 2
-            // Borra las habitaciones y escribe las tuyas
-    };
+
+       private static String descripcionHabitacion1 = "Estás en la sala del pescado, rodeado de besugos. " +
+            "Hay una puerta a la DERECHA, ARRIBA y ABAJO.";
+
 
     // Los objetos que hay en cada habitación.
     // TODO: (Skin) Rellenad esto con vuestros objetos
@@ -50,14 +48,36 @@ public class Juego {
         System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
         System.out.println("------------------------------------------");
 
+        System.out.println(" 1. ¿Quieres ver la descripción general del juego?");
+
+        System.out.println(" 2. Para ver la descripción de la habitación donde estás.");
+
+        System.out.println(" 3. ¿Quieres irte a otra habitación? ");
+
+        System.out.println(" 4. ¿Quieres buscar en esta habitación? ");
+
+        int Opcion = scanner.nextInt();
+
+        if (Opcion == 1) {
+            System.out.println(descripcionJuego);
+        } else if (Opcion == 2) {
+            System.out.println(descripcionHabitacion1);
+
+        }
+
+
+
+
         // TODO 1a: Muestra la descripción general del juego
+        System.out.println(" ¿Quieres ver la descripción general del juego? Escribe 1a " + descripcionJuego);
+
 
         // TODO 1b: Muestra la descripción de la primera habitación
         // Pista: System.out.println(habitaciones[...]);
 
 
         // TODO 2: Iniciar el bucle principal del juego (game loop)
-        while (jugando) {
+
 
             // TODO 3: Leer el comando del usuario por teclado
             System.out.print("\n> ");
@@ -73,8 +93,7 @@ public class Juego {
 
         }
 
-        System.out.println("¡Gracias por jugar!");
-        scanner.close();
+
     }
 
     /*
@@ -84,4 +103,3 @@ public class Juego {
     private static void procesarComandoCoger(String comando) { ... }
     private static void mostrarInfoHabitacion() { ... }
     */
-}
