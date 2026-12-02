@@ -39,14 +39,34 @@ public class Juego {
 
     // --- FIN DE LA DEFINICIÓN DE DATOS ---
 
+    private static final char IZQUIERDA = 'A';
+    private static final char DERECHA = 'D';
+    private static final char ARRIBA = 'W';
+    private static final char ABAJO = 'S';
 
     public static void main(String[] args) {
         // Puedes utilizar la clase MiEntradaSalida, que viviría en el paquete io
         Scanner scanner = new Scanner(System.in);
-        boolean jugando = true;
+        boolean jugando = false;
 
         System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
         System.out.println("------------------------------------------");
+        System.out.println("1 Iniciar juego");
+        System.out.println("2 Salir");
+
+        int Opcion = scanner.nextInt();
+
+        System.out.println("Solo valen numero");
+       switch (Opcion){
+           case 1:
+               jugando();
+               break;
+           case 2:
+               System.out.println("Gracias por jugar");
+               System.exit(0);
+           default:
+               System.out.println("Tiene que ser un número entre 1-2 ");
+       }
 
         System.out.println(" 1. ¿Quieres ver la descripción general del juego?");
 
@@ -78,10 +98,26 @@ public class Juego {
 
         // TODO 2: Iniciar el bucle principal del juego (game loop)
 
+        boolean jugando = true ;
+        while (jugando){
+            jugando = false;
+            String posicion;
+            System.out.println("Posicion  actual :" + posicion );
+            System.out.println("QQuiere  mover hacia delante?");
+            System.out.println("QQuiere  mover hacia delante?");
+            System.out.println("QQuiere  mover hacia delante?");
+            System.out.println("QQuiere  mover hacia delante?");
+    }
+    }
+    public static char solicitaMovimiento(){
+        char opcion = '-';
+        while (!jugando) {
 
             // TODO 3: Leer el comando del usuario por teclado
             System.out.print("\n> ");
             //String comando = ...;
+
+
 
             /*
             TODO 4: Crear un 'switch' o una estructura 'if-else if'
@@ -91,9 +127,27 @@ public class Juego {
              */
 
 
+
+
+            do {
+                System.out.println("¿Hacia dónde quieres moverte?");
+                System.out.print(IZQUIERDA + ": Izquierda, " + DERECHA +": Derecha, " + ARRIBA + ": Arriba, " + ABAJO + ": Abajo: ");
+                String entrada = scanner.nextLine();
+                if (entrada.length() > 0) {
+                    opcion = entrada.toUpperCase().charAt(0);
+                }
+                else {
+                    continue;
+                }
+            } while (opcion != IZQUIERDA && opcion != DERECHA && opcion != ARRIBA && opcion != ABAJO);
+
+            return opcion;
         }
 
 
+
+        System.out.println("¡Gracias por jugar!");
+        scanner.close();
     }
 
     /*
