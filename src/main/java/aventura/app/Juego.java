@@ -18,104 +18,110 @@ public class Juego {
 
     // El mapa de habitaciones.
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
+    private static String[] habitaciones = {
+            "Estás en la sala del pescado, rodeado de besugos. Hay una puerta a la IZQUIERDA y ARRIBA.",  // Posición 0
+            "Estás en la sala de la izquierda, donde se encuentran colgando dos trozos de vacas y en una esquina un 'cuerpo' . Puedes registrar el cuerpo o ir de vuelta hacia la DERECHA.", // Posición 1
+            "Estás en la sala de arriba, donde hay una mesa... En la habitación has visto una 'caja' en una mesa y una nota.", // Posición 2
 
-       private static String descripcionHabitacion1 = "Estás en la sala del pescado, rodeado de besugos. " +
-            "Hay una puerta a la DERECHA, ARRIBA y ABAJO.";
-
-
-    // Los objetos que hay en cada habitación.
-    // TODO: (Skin) Rellenad esto con vuestros objetos
-    private static String[][] objetosMapa = {
-            {null, null},           // Objetos en Habitación 0
-            {null, null},           // Objetos en Habitación 1
-            {"llave", "nota"},      // Objetos en Habitación 2
     };
+}
 
-    // El inventario del jugador. Tamaño fijo.
-    private static String[] inventario = new String[5];
-
-    // Variable que guarda la posición actual del jugador
-    private static int habitacionActual = 0; // Empezamos en la primera habitación
-
-    // --- FIN DE LA DEFINICIÓN DE DATOS ---
-
-    private static final char IZQUIERDA = 'A';
-    private static final char DERECHA = 'D';
-    private static final char ARRIBA = 'W';
-    private static final char ABAJO = 'S';
-
-    public static void main(String[] args) {
-        // Puedes utilizar la clase MiEntradaSalida, que viviría en el paquete io
-        Scanner scanner = new Scanner(System.in);
-        boolean jugando = false;
-
-        System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
-        System.out.println("------------------------------------------");
-        System.out.println("1 Iniciar juego");
-        System.out.println("2 Salir");
-
-        int Opcion = scanner.nextInt();
-
-        System.out.println("Solo valen numero");
-       switch (Opcion){
-           case 1:
-               jugando();
-               break;
-           case 2:
-               System.out.println("Gracias por jugar");
-               System.exit(0);
-           default:
-               System.out.println("Tiene que ser un número entre 1-2 ");
-       }
-
-        System.out.println(" 1. ¿Quieres ver la descripción general del juego?");
-
-        System.out.println(" 2. Para ver la descripción de la habitación donde estás.");
-
-        System.out.println(" 3. ¿Quieres irte a otra habitación? ");
-
-        System.out.println(" 4. ¿Quieres buscar en esta habitación? ");
-
-        int Opcion = scanner.nextInt();
-
-        if (Opcion == 1) {
-            System.out.println(descripcionJuego);
-        } else if (Opcion == 2) {
-            System.out.println(descripcionHabitacion1);
-
-        }
+private static String descripcionHabitacion1 = "Estás en la sala del pescado, rodeado de besugos. " +
+        "Hay una puerta a la DERECHA, ARRIBA y ABAJO.";
 
 
+// Los objetos que hay en cada habitación.
+// TODO: (Skin) Rellenad esto con vuestros objetos
+private static String[][] objetosMapa = {
+        {null, null},           // Objetos en Habitación 0
+        {"llave", null},       // Objetos en Habitación 1
+        {"caja", "nota"},      // Objetos en Habitación 2
+};
 
+// El inventario del jugador. Tamaño fijo.
+private static String[] inventario = new String[5];
 
-        // TODO 1a: Muestra la descripción general del juego
-        System.out.println(" ¿Quieres ver la descripción general del juego? Escribe 1a " + descripcionJuego);
+// Variable que guarda la posición actual del jugador
+private static int habitacionActual = 0; // Empezamos en la primera habitación
 
+// --- FIN DE LA DEFINICIÓN DE DATOS ---
 
-        // TODO 1b: Muestra la descripción de la primera habitación
-        // Pista: System.out.println(habitaciones[...]);
+private static final char IZQUIERDA = 'A';
+private static final char DERECHA = 'D';
+private static final char ARRIBA = 'W';
+private static final char ABAJO = 'S';
 
+public static void main(String[] args) {
+    // Puedes utilizar la clase MiEntradaSalida, que viviría en el paquete io
+    Scanner scanner = new Scanner(System.in);
+    boolean jugando = false;
 
-        // TODO 2: Iniciar el bucle principal del juego (game loop)
+    System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
+    System.out.println("------------------------------------------");
+    System.out.println("1 Iniciar juego");
+    System.out.println("2 Salir");
 
-        boolean jugando = true ;
-        while (jugando){
-            jugando = false;
-            String posicion;
-            System.out.println("Posicion  actual :" + posicion );
-            System.out.println("QQuiere  mover hacia delante?");
-            System.out.println("QQuiere  mover hacia delante?");
-            System.out.println("QQuiere  mover hacia delante?");
-            System.out.println("QQuiere  mover hacia delante?");
+    int Opcion = scanner.nextInt();
+
+    System.out.println("Solo valen numero");
+    switch (Opcion) {
+        case 1:
+            jugando();
+            break;
+        case 2:
+            System.out.println("Gracias por jugar");
+            System.exit(0);
+        default:
+            System.out.println("Tiene que ser un número entre 1-2 ");
     }
-    }
-    public static char solicitaMovimiento(){
-        char opcion = '-';
-        while (!jugando) {
 
-            // TODO 3: Leer el comando del usuario por teclado
-            System.out.print("\n> ");
-            //String comando = ...;
+    System.out.println(" 1. ¿Quieres ver la descripción general del juego?");
+
+    System.out.println(" 2. Para ver la descripción de la habitación donde estás.");
+
+    System.out.println(" 3. ¿Quieres irte a otra habitación? ");
+
+    System.out.println(" 4. ¿Quieres buscar en esta habitación? ");
+
+    int Opcion = scanner.nextInt();
+
+    if (Opcion == 1) {
+        System.out.println(descripcionJuego);
+    } else if (Opcion == 2) {
+        System.out.println(descripcionHabitacion1);
+
+    }
+
+
+    // TODO 1a: Muestra la descripción general del juego
+    System.out.println(" ¿Quieres ver la descripción general del juego? Escribe 1a " + descripcionJuego);
+
+
+    // TODO 1b: Muestra la descripción de la primera habitación
+    // Pista: System.out.println(habitaciones[...]);
+
+
+    // TODO 2: Iniciar el bucle principal del juego (game loop)
+
+    boolean jugando = true;
+    while (jugando) {
+        jugando = false;
+        String posicion;
+        System.out.println("Posicion  actual :" + posicion);
+        System.out.println("QQuiere  mover hacia delante?");
+        System.out.println("QQuiere  mover hacia delante?");
+        System.out.println("QQuiere  mover hacia delante?");
+        System.out.println("QQuiere  mover hacia delante?");
+    }
+}
+
+public static char solicitaMovimiento() {
+    char opcion = '-';
+    while (!jugando) {
+
+        // TODO 3: Leer el comando del usuario por teclado
+        System.out.print("\n> ");
+        //String comando = ...;
 
 
 
@@ -127,28 +133,24 @@ public class Juego {
              */
 
 
+        do {
+            System.out.println("¿Hacia dónde quieres moverte?");
+            System.out.print(IZQUIERDA + ": Izquierda, " + DERECHA + ": Derecha, " + ARRIBA + ": Arriba, " + ABAJO + ": Abajo: ");
+            String entrada = scanner.nextLine();
+            if (entrada.length() > 0) {
+                opcion = entrada.toUpperCase().charAt(0);
+            } else {
+                continue;
+            }
+        } while (opcion != IZQUIERDA && opcion != DERECHA && opcion != ARRIBA && opcion != ABAJO);
 
-
-            do {
-                System.out.println("¿Hacia dónde quieres moverte?");
-                System.out.print(IZQUIERDA + ": Izquierda, " + DERECHA +": Derecha, " + ARRIBA + ": Arriba, " + ABAJO + ": Abajo: ");
-                String entrada = scanner.nextLine();
-                if (entrada.length() > 0) {
-                    opcion = entrada.toUpperCase().charAt(0);
-                }
-                else {
-                    continue;
-                }
-            } while (opcion != IZQUIERDA && opcion != DERECHA && opcion != ARRIBA && opcion != ABAJO);
-
-            return opcion;
-        }
-
-
-
-        System.out.println("¡Gracias por jugar!");
-        scanner.close();
+        return opcion;
     }
+
+
+    System.out.println("¡Gracias por jugar!");
+    scanner.close();
+}
 
     /*
     (Opcional - Buenas Prácticas)
