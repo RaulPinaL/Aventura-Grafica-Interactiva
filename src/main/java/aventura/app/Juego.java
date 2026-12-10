@@ -7,7 +7,7 @@ import java.util.Scanner;
  * Esqueleto para la Misión 1 (UD1-UD3).
  * VUESTRO TRABAJO es rellenar todos los TODO
  */
-public class Juego {
+public class juego {
 
     // --- NÚCLEO: Definición de Datos (FASE 1) ---
     // Esta parte os la damos HECHA. Es el "contrato" del núcleo.
@@ -18,6 +18,10 @@ public class Juego {
 
     // El mapa de habitaciones.
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
+    private static String[] habitaciones = {
+            "Estás en la sala del pescado, rodeado de besugos. Hay una puerta a la IZQUIERDA y ARRIBA.",  // Posición 0
+            "Estás en la sala de la izquierda, donde se encuentran colgando dos trozos de vacas y en una esquina un 'cuerpo' . Puedes registrar el cuerpo o ir de vuelta hacia la DERECHA.", // Posición 1
+            "Estás en la sala de arriba, donde hay una mesa... En la habitación has visto una 'caja' en una mesa y una nota.", // Posición 2
 
     private static String[] habitacones = {
             "Estás en el almacen de pescado. Hay una habitación a la DERECHA.",
@@ -27,7 +31,7 @@ public class Juego {
 
 
     // Los objetos que hay en cada habitación.
-    // TODO: (Skin) Rellenad esto con vuestros objetos
+// TODO: (Skin) Rellenad esto con vuestros objetos
     private static String[][] objetosMapa = {
             {"cuchillo-carnicero", "crital-roto"},           // Objetos en Habitación 0
             {"cerdoColgando", "nota"},           // Objetos en Habitación 1
@@ -40,7 +44,7 @@ public class Juego {
     // Variable que guarda la posición actual del jugador
     private static int habitacionActual = 0; // Empezamos en la primera habitación
 
-    // --- FIN DE LA DEFINICIÓN DE DATOS ---
+// --- FIN DE LA DEFINICIÓN DE DATOS ---
 
     private static final char IZQUIERDA = 'A';
     private static final char DERECHA = 'D';
@@ -132,15 +136,26 @@ public class Juego {
              */
 
 
-            }
-        System.out.println("¡Gracias por jugar!");
-        scanner.close();
+            do {
+                System.out.println("¿Hacia dónde quieres moverte?");
+                System.out.print(IZQUIERDA + ": Izquierda, " + DERECHA + ": Derecha, " + ARRIBA + ": Arriba, " + ABAJO + ": Abajo: ");
+                String entrada = scanner.nextLine();
+                if (entrada.length() > 0) {
+                    opcion = entrada.toUpperCase().charAt(0);
+                } else {
+                    continue;
+                }
+            } while (opcion != IZQUIERDA && opcion != DERECHA && opcion != ARRIBA && opcion != ABAJO);
+
+            return opcion;
         }
 
 
-
+        System.out.println("¡Gracias por jugar!");
+        scanner.close();
     }
 
+}
 
     /*
     (Opcional - Buenas Prácticas)
