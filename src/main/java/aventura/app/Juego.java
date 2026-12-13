@@ -1,5 +1,7 @@
 package aventura.app;
 
+import javax.smartcardio.CardChannel;
+import javax.smartcardio.CardException;
 import java.util.Scanner;
 
 /**
@@ -7,23 +9,19 @@ import java.util.Scanner;
  * Esqueleto para la Misión 1 (UD1-UD3).
  * VUESTRO TRABAJO es rellenar todos los TODO
  */
-public class juego {
+public class Juego {
 
     // --- NÚCLEO: Definición de Datos (FASE 1) ---
     // Esta parte os la damos HECHA. Es el "contrato" del núcleo.
 
-    private static String descripcionJuego = "Tras un agotador día de exámenes, te notifican la empresa a la que irás de prácticas. Es una empresa frigorífica.   " +
-            "Sin mucho ahínco, te animas a visitarla para ver que se cuece. Al entrar notas un aire gélido recorriendo tu cuerpo. " +
-            "Cuando te quieres dar cuenta la puerta estaba cerrada, sin hacer un atisbo de ruido. No sabes como ha podido pasar, ni si ha sido obra de alguien. Solo sabes que tienes que salir antes de morir congelado. ";
+    private static String descripcionJuego = "Tras un agotador día de exámenes, te notifican la empresa a la que irás de prácticas. Es una empresa frigorífica. \n" +
+            "Sin mucho ahínco, te animas a visitarla para ver que se cuece. Al entrar notas un aire gélido recorriendo tu cuerpo. \n" +
+            "Cuando te quieres dar cuenta la puerta estaba cerrada, sin hacer un atisbo de ruido. No sabes como ha podido pasar, ni si ha sido obra de alguien. \nSolo sabes que tienes que salir antes de morir congelado. \n";
 
     // El mapa de habitaciones.
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
-    private static String[] habitaciones = {
-            "Estás en la sala del pescado, rodeado de besugos. Hay una puerta a la IZQUIERDA y ARRIBA.",  // Posición 0
-            "Estás en la sala de la izquierda, donde se encuentran colgando dos trozos de vacas y en una esquina un 'cuerpo' . Puedes registrar el cuerpo o ir de vuelta hacia la DERECHA.", // Posición 1
-            "Estás en la sala de arriba, donde hay una mesa... En la habitación has visto una 'caja' en una mesa y una nota.", // Posición 2
 
-    private static String[] habitacones = {
+    private static String[] habitaciones = {
             "Estás en el almacen de pescado. Hay una habitación a la DERECHA.",
             "Estás en el almacen central, Hay una habitación a  la IZQUIERDA y DERECHA",
             "Estás en el almacen carne. Hay una habitación a la IZQUIERDA"
@@ -31,7 +29,7 @@ public class juego {
 
 
     // Los objetos que hay en cada habitación.
-// TODO: (Skin) Rellenad esto con vuestros objetos
+    // TODO: (Skin) Rellenad esto con vuestros objetos
     private static String[][] objetosMapa = {
             {"cuchillo-carnicero", "crital-roto"},           // Objetos en Habitación 0
             {"cerdoColgando", "nota"},           // Objetos en Habitación 1
@@ -44,15 +42,16 @@ public class juego {
     // Variable que guarda la posición actual del jugador
     private static int habitacionActual = 0; // Empezamos en la primera habitación
 
-// --- FIN DE LA DEFINICIÓN DE DATOS ---
+    // --- FIN DE LA DEFINICIÓN DE DATOS ---
 
     private static final char IZQUIERDA = 'A';
     private static final char DERECHA = 'D';
     private static final char ARRIBA = 'W';
     private static final char ABAJO = 'S';
 
-    private static void jugando() {
+    private static boolean jugando() {
         boolean jugando = false;
+        return jugando;
     }
 
     public static void main(String[] args) {
@@ -68,8 +67,18 @@ public class juego {
         System.out.println("Indique una acción");
 
         // TODO 1a: Muestra la descripción general del juego
+        System.out.println(descripcionJuego);
+
+
+
+                // TODO 1b: Muestra la descripción de la primera habitación
+                // Pista: System.out.println(habitaciones[...]);
+
+
+                // TODO 2: Iniciar el bucle principal del juego (game loop)
+
         while(Opcion != 2) {
-            System.out.print(">  1: Jugar \n>  2: Salir \n>  3: Descripción del Juego \n>  4: Ayuda");
+            System.out.print(">  1: Jugar \n>  2: Salir \n>  3: Descripción del Juego \n>  4: Ayuda \n>");
             Opcion = scanner.nextInt();
             switch (Opcion) {
                 case 1:
@@ -89,34 +98,19 @@ public class juego {
             }
         }
 
-                Opcion = scanner.nextInt();
 
-                if (Opcion == 1) {
-                    System.out.println(descripcionJuego);
-                } else if (Opcion == 2) {
-                    System.out.println(descripcionHabitacion1);
+    }
+        );
 
-                }
+       /* Opcion = scanner.nextInt();
 
+        if (Opcion == 1) {
+            System.out.println(descripcionJuego);
+        } else if (Opcion == 2) {
+            System.out.println(habitaciones[0]);
 
-
-
-                // TODO 1b: Muestra la descripción de la primera habitación
-                // Pista: System.out.println(habitaciones[...]);
-
-
-                // TODO 2: Iniciar el bucle principal del juego (game loop)
-
-
-                while (jugando) {
-                    jugando = false;
-                    String posicion = "";
-                    System.out.println("Posicion  actual :" + posicion);
-                    System.out.println("QQuiere  mover hacia delante?");
-                    System.out.println("QQuiere  mover hacia delante?");
-                    System.out.println("QQuiere  mover hacia delante?");
-                    System.out.println("QQuiere  mover hacia delante?");
-                }
+        }
+          */
 
 
 
@@ -136,26 +130,36 @@ public class juego {
              */
 
 
-            do {
-                System.out.println("¿Hacia dónde quieres moverte?");
-                System.out.print(IZQUIERDA + ": Izquierda, " + DERECHA + ": Derecha, " + ARRIBA + ": Arriba, " + ABAJO + ": Abajo: ");
-                String entrada = scanner.nextLine();
-                if (entrada.length() > 0) {
-                    opcion = entrada.toUpperCase().charAt(0);
-                } else {
-                    continue;
-                }
-            } while (opcion != IZQUIERDA && opcion != DERECHA && opcion != ARRIBA && opcion != ABAJO);
-
-            return opcion;
-        }
-
-
         System.out.println("¡Gracias por jugar!");
-        scanner.close();
+        CardChannel scanner = null;
+        try {
+            scanner.close();
+        } catch (CardException e) {
+            throw new RuntimeException(e);
+        }
     }
 
-}
+    public static String solicitaMovimiento(){
+        String opcion = "-";
+        do {
+            System.out.println("¿Hacia dónde quieres moverte?");
+            System.out.print(IZQUIERDA + ": Izquierda, " + DERECHA +": Derecha, " + ARRIBA + ": Arriba, " + ABAJO + ": Abajo: ");
+            Scanner sc = new Scanner(System.in);
+            String entrada = sc.nextLine();
+            if (entrada.length() > 0) {
+                opcion = String.valueOf(entrada.toUpperCase().charAt(0));
+            }
+            else {
+                continue;
+            }
+        } while (opcion = IZQUIERDA & opcion = DERECHA && opcion = ARRIBA && opcion = ABAJO);
+
+        return opcion;
+
+    }
+
+    }
+
 
     /*
     (Opcional - Buenas Prácticas)
